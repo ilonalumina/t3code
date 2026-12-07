@@ -127,6 +127,7 @@ import IconTextDecrease from "@tabler/icons-react-native/IconTextDecrease";
 import IconTextIncrease from "@tabler/icons-react-native/IconTextIncrease";
 import IconTool from "@tabler/icons-react-native/IconTool";
 import IconTrash from "@tabler/icons-react-native/IconTrash";
+import IconVolume from "@tabler/icons-react-native/IconVolume";
 import IconTypography from "@tabler/icons-react-native/IconTypography";
 import IconLetterCase from "@tabler/icons-react-native/IconLetterCase";
 import IconDownload from "@tabler/icons-react-native/IconDownload";
@@ -277,6 +278,7 @@ const ANDROID_ICON_BY_SF_SYMBOL = {
   "star.fill": IconStarFilled,
   "sun.max": IconSun,
   "stop.fill": IconPlayerStopFilled,
+  "speaker.wave.2": IconVolume,
   target: IconTarget,
   terminal: IconTerminal2,
   "text.alignleft": IconAlignLeft,

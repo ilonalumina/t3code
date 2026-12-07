@@ -13576,5 +13576,11 @@
         "other": ["Versucht, MCP-Server ", ["count"], "-mal zu prüfen"]
       }
     ]
-  ]
+  ],
+  "281b6d8077e07d8c": "Vorlesen stoppen",
+  "7e4a25dbcf5d2d74": "Audio wird erzeugt…",
+  "5dede21e4dbd7c05": "Nachricht vorlesen",
+  "a6ed0cf38e4ec228": "Vorlesen fehlgeschlagen",
+  "0e13cd816cda80d9": "Diese Nachricht konnte nicht vorgelesen werden.",
+  "a0eca388cca90fcd": "Audiowiedergabe fehlgeschlagen."
 }

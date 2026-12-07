@@ -22750,5 +22750,11 @@
       }
     ]
   ],
-  "4ffc7bec32e0b867": ["Itens de navegação: ", ["enabled"], " de ", ["total"], " ativados"]
+  "4ffc7bec32e0b867": ["Itens de navegação: ", ["enabled"], " de ", ["total"], " ativados"],
+  "a0eca388cca90fcd": "Falha na reprodução de áudio.",
+  "0e13cd816cda80d9": "Não foi possível narrar esta mensagem.",
+  "281b6d8077e07d8c": "Parar narração",
+  "7e4a25dbcf5d2d74": "Gerando áudio…",
+  "5dede21e4dbd7c05": "Narrar mensagem",
+  "a6ed0cf38e4ec228": "Falha na narração"
 }

@@ -380,3 +380,51 @@ effectIt.effect.each([
       });
     }),
 );
+effectIt.live("synthesizes speech through POST /api/voice/tts", () =>
+  Effect.gen(function* () {
+    const synthesize = vi.fn(() =>
+      Effect.succeed({
+        audioBase64: Buffer.from("ID3mock").toString("base64"),
+        mimeType: "audio/mpeg",
+        provider: "xai" as const,
+        voice: "ara",
+      }),
+    );
+    const ttsDeps = Layer.mergeAll(
+      dependencies,
+      Layer.mock(CloudSpeech.CloudSpeech)({ synthesize }),
+    );
+    const { handler, dispose } = HttpRouter.toWebHandler(
+      HttpApiBuilder.layer(HttpApi.make("environment").add(EnvironmentVoiceHttpApi)).pipe(
+        Layer.provide(speechHttpApiLayer),
+        Layer.provide(principal(AuthOrchestrationOperateScope)),
+        Layer.provide(Layer.mock(SpeechService.SpeechService)({})),
+        Layer.provide(ttsDeps),
+        Layer.provide(NodeServices.layer),
+        Layer.provide(HttpServer.layerServices),
+      ),
+      { disableLogger: true },
+    );
+    yield* Effect.addFinalizer(() => Effect.promise(dispose));
+    const context = yield* Layer.build(Layer.mergeAll(ttsDeps, NodeServices.layer));
+    const response = yield* Effect.promise(() =>
+      handler(
+        new Request("http://localhost/api/voice/tts", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ text: "Hello from Narrate." }),
+        }),
+        context,
+      ),
+    );
+    expect(response.status).toBe(200);
+    const body = (yield* Effect.promise(() => response.json())) as Record<string, unknown>;
+    expect(body).toEqual({
+      audioBase64: Buffer.from("ID3mock").toString("base64"),
+      mimeType: "audio/mpeg",
+      provider: "xai",
+      voice: "ara",
+    });
+    expect(synthesize).toHaveBeenCalledWith({ text: "Hello from Narrate." });
+  }),
+);

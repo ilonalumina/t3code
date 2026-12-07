@@ -13323,5 +13323,11 @@
         "other": ["Tried to check MCP servers ", ["count"], " times"]
       }
     ]
-  ]
+  ],
+  "281b6d8077e07d8c": "Stop narration",
+  "7e4a25dbcf5d2d74": "Generating audio…",
+  "5dede21e4dbd7c05": "Narrate message",
+  "a6ed0cf38e4ec228": "Narration failed",
+  "0e13cd816cda80d9": "Could not narrate this message.",
+  "a0eca388cca90fcd": "Audio playback failed."
 }

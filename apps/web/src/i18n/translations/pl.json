@@ -24371,5 +24371,11 @@
       }
     ]
   ],
-  "4ffc7bec32e0b867": ["Elementy nawigacji: włączone ", ["enabled"], " z ", ["total"]]
+  "4ffc7bec32e0b867": ["Elementy nawigacji: włączone ", ["enabled"], " z ", ["total"]],
+  "a0eca388cca90fcd": "Nie udało się odtworzyć dźwięku.",
+  "0e13cd816cda80d9": "Nie udało się odczytać tej wiadomości.",
+  "281b6d8077e07d8c": "Zatrzymaj odczyt",
+  "7e4a25dbcf5d2d74": "Generowanie dźwięku…",
+  "5dede21e4dbd7c05": "Odczytaj wiadomość",
+  "a6ed0cf38e4ec228": "Odczyt nie powiódł się"
 }

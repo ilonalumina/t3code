@@ -22587,5 +22587,11 @@
       }
     ]
   ],
-  "4ffc7bec32e0b867": ["Navigeringsposter: ", ["enabled"], " av ", ["total"], " på"]
+  "4ffc7bec32e0b867": ["Navigeringsposter: ", ["enabled"], " av ", ["total"], " på"],
+  "a0eca388cca90fcd": "Ljuduppspelningen misslyckades.",
+  "0e13cd816cda80d9": "Det gick inte att läsa upp det här meddelandet.",
+  "281b6d8077e07d8c": "Stoppa uppläsning",
+  "7e4a25dbcf5d2d74": "Genererar ljud…",
+  "5dede21e4dbd7c05": "Läs upp meddelande",
+  "a6ed0cf38e4ec228": "Uppläsningen misslyckades"
 }

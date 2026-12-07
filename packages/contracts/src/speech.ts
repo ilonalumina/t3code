@@ -366,3 +366,55 @@ export const SpeechStreamEvent = Schema.Union([
   Schema.Struct({ type: Schema.Literal("error"), message: Schema.String }),
 ]);
 export type SpeechStreamEvent = typeof SpeechStreamEvent.Type;
+
+export const EnvironmentSpeechSynthesizeRequest = Schema.Struct({
+  text: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(100_000)),
+  voice: Schema.optionalKey(Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(128))),
+});
+export type EnvironmentSpeechSynthesizeRequest = typeof EnvironmentSpeechSynthesizeRequest.Type;
+
+export const SpeechSynthesizeProvider = Schema.Literals(["xai", "local"]);
+export type SpeechSynthesizeProvider = typeof SpeechSynthesizeProvider.Type;
+
+export const EnvironmentSpeechSynthesizeResult = Schema.Struct({
+  audioBase64: Schema.String,
+  mimeType: Schema.String,
+  provider: SpeechSynthesizeProvider,
+  voice: Schema.String,
+});
+export type EnvironmentSpeechSynthesizeResult = typeof EnvironmentSpeechSynthesizeResult.Type;
+
+export class SpeechSynthesizeError extends Schema.TaggedError<SpeechSynthesizeError>()(
+  "SpeechSynthesizeError",
+  {
+    reason: Schema.Literals([
+      "empty-text",
+      "unconfigured",
+      "rejected-key",
+      "rate-limit",
+      "unavailable",
+    ]),
+    detail: Schema.optionalKey(Schema.String),
+  },
+  { httpApiStatus: 422 },
+) {
+  override get message() {
+    switch (this.reason) {
+      case "empty-text":
+        return "There is no speakable text in this message.";
+      case "unconfigured":
+        return (
+          this.detail ??
+          "Add your xAI API key in Settings → Voice (or set T3_TTS_BASE_URL for local TTS)."
+        );
+      case "rejected-key":
+        return "The TTS provider rejected the API key. Check your xAI key and credits in Settings → Voice.";
+      case "rate-limit":
+        return "The TTS provider reached a rate limit. Try again in a moment.";
+      case "unavailable":
+        return this.detail
+          ? `Could not narrate this message: ${this.detail}`
+          : "Could not narrate this message. Check that the TTS backend is reachable.";
+    }
+  }
+}

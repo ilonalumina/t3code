@@ -22734,5 +22734,11 @@
       }
     ]
   ],
-  "4ffc7bec32e0b867": ["Elementos de navegación: ", ["enabled"], " de ", ["total"], " activados"]
+  "4ffc7bec32e0b867": ["Elementos de navegación: ", ["enabled"], " de ", ["total"], " activados"],
+  "a0eca388cca90fcd": "Error al reproducir el audio.",
+  "0e13cd816cda80d9": "No se pudo narrar este mensaje.",
+  "281b6d8077e07d8c": "Detener narración",
+  "7e4a25dbcf5d2d74": "Generando audio…",
+  "5dede21e4dbd7c05": "Narrar mensaje",
+  "a6ed0cf38e4ec228": "Error de narración"
 }

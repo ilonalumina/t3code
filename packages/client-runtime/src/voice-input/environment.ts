@@ -7,6 +7,7 @@ import type {
   CloudSpeechModelId,
   CloudSpeechProvider,
   EnvironmentSpeechModelDownload,
+  EnvironmentSpeechSynthesizeRequest,
   SettingsSecretValue,
   SpeechAcceleration,
   SpeechModelUnloadTimeout,
@@ -339,4 +340,17 @@ export const unloadEnvironmentSpeechModel = (prepared: PreparedConnection) =>
     method: "POST",
     path: (urls) => urls.unloadModel(),
     run: ({ client, headers }) => client.unloadModel({ headers }),
+  });
+
+export const synthesizeEnvironmentSpeech = (
+  prepared: PreparedConnection,
+  payload: EnvironmentSpeechSynthesizeRequest,
+) =>
+  request({
+    group: "voice",
+    prepared,
+    method: "POST",
+    timeoutMs: 90_000,
+    path: (urls) => urls.synthesize(),
+    run: ({ client, headers }) => client.synthesize({ headers, payload }),
   });

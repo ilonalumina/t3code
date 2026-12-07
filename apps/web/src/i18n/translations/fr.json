@@ -22845,5 +22845,11 @@
       }
     ]
   ],
-  "4ffc7bec32e0b867": ["Éléments de navigation : ", ["enabled"], " sur ", ["total"], " activés"]
+  "4ffc7bec32e0b867": ["Éléments de navigation : ", ["enabled"], " sur ", ["total"], " activés"],
+  "a0eca388cca90fcd": "La lecture audio a échoué.",
+  "0e13cd816cda80d9": "Impossible de lire ce message à voix haute.",
+  "281b6d8077e07d8c": "Arrêter la lecture",
+  "7e4a25dbcf5d2d74": "Génération de l’audio…",
+  "5dede21e4dbd7c05": "Lire le message",
+  "a6ed0cf38e4ec228": "Échec de la lecture"
 }

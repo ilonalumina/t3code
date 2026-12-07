@@ -35,3 +35,13 @@ In **Settings → Voice → Transcription**, filter by language, download a mode
 - **Microphone priority**: Rank built-in, wired, Bluetooth, and CarPlay (iOS) devices in **Settings → Voice**—T3 Code uses the first connected device in the list.
 - **Test**: Use **Test microphone** (local 10-second loopback, no transcription) to verify input, and **Test model** to preview raw transcription without cleanup.
 - Browser recording requires **HTTPS** or `localhost`—for plain-HTTP remote servers, use the desktop app.
+
+## Narrate assistant messages
+
+Click or tap the speaker button on an assistant message (next to Copy) to have the connected environment synthesize and play it aloud; press it again to stop. Fenced code blocks, embedded images, and raw URLs are stripped before synthesis, and very long replies are capped at 12,000 spoken characters. Audio is returned as a single MP3 response, so multi-minute replies can take several seconds to download over remote or relay links.
+
+Configure a TTS backend on the environment server:
+
+- **xAI TTS**: Save your xAI API key in **Settings → Voice** (or set `XAI_API_KEY` on the server).
+- **OpenAI-compatible / local TTS**: Set `T3_TTS_BASE_URL` to a server exposing `POST /v1/audio/speech` (optionally with `T3_TTS_API_KEY`, `T3_TTS_MODEL`, and `T3_TTS_VOICE`).
+- **Provider selection**: `T3_TTS_PROVIDER` accepts `auto` (default: uses xAI if an xAI key is configured, otherwise `T3_TTS_BASE_URL`), `xai`, or `local`.
