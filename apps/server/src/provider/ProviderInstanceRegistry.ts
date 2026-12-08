@@ -1,5 +1,4 @@
 import {
-  PROVIDER_DISPLAY_NAMES,
   providerInstanceConfigEnabledFlag,
   ProviderInstanceId,
   type ProviderInstanceConfig,
@@ -307,12 +306,9 @@ const buildEntry = Effect.fn("ProviderInstanceRegistry.buildEntry")(function* <R
       snapshot: yield* buildUnavailableProviderSnapshot({
         driverKind: entry.driver,
         instanceId,
-        displayName: entry.displayName ?? PROVIDER_DISPLAY_NAMES[entry.driver],
+        displayName: entry.displayName,
         accentColor: entry.accentColor,
-        reason:
-          entry.driver === "grok"
-            ? "The legacy Grok Build ACP integration was retired. You can read existing threads and start new work with Grok Build."
-            : `Driver '${entry.driver}' is not registered in this build.`,
+        reason: `Driver '${entry.driver}' is not registered in this build.`,
       }),
     };
   }

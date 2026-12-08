@@ -138,12 +138,17 @@ const normalizeProviderInstances = (settings: ServerSettings): ServerSettings =>
 // Older builds named these providers "Cursor" and "Grok". The flag is saved with the next write,
 // so the rename happens once and users can pick those names again.
 function migrateProviderDisplayNames(settings: ServerSettings): ServerSettings {
-  if (settings.providerDisplayNamesMigrated) return settings;
+  const renamedLegacyGrok = Object.values(settings.providerInstances).some(
+    (instance) => instance.driver === "grok" && instance.displayName === "Grok Build (legacy ACP)",
+  );
+  if (settings.providerDisplayNamesMigrated && !renamedLegacyGrok) return settings;
   const providerInstances = Object.fromEntries(
     Object.entries(settings.providerInstances).map(([instanceId, instance]) => [
       instanceId,
-      (instance.driver === "cursor" && instance.displayName === "Cursor") ||
-      (instance.driver === "grok" && instance.displayName === "Grok")
+      (!settings.providerDisplayNamesMigrated &&
+        instance.driver === "cursor" &&
+        instance.displayName === "Cursor") ||
+      (instance.driver === "grok" && instance.displayName === "Grok Build (legacy ACP)")
         ? {
             ...instance,
             displayName: PROVIDER_DISPLAY_NAMES[instance.driver] ?? instance.displayName,
@@ -688,7 +693,7 @@ function migrateLegacySourceControlSettings(
 }
 
 const HISTORY_RESTORED_DRIVERS: ReadonlySet<ProviderDriverKind> = new Set(
-  ["cursor", "opencode"].map((driver) => ProviderDriverKind.make(driver)),
+  ["cursor", "grok", "opencode"].map((driver) => ProviderDriverKind.make(driver)),
 );
 
 function migrateLegacyProviderSettings(
@@ -1094,13 +1099,13 @@ const make = Effect.gen(function* () {
         provider_name AS "providerName",
         provider_instance_id AS "providerInstanceId"
       FROM projection_thread_sessions
-      WHERE provider_name IN ('cursor', 'opencode')
+      WHERE provider_name IN ('cursor', 'grok', 'opencode')
       UNION
       SELECT DISTINCT
         provider_name AS "providerName",
         provider_instance_id AS "providerInstanceId"
       FROM provider_session_runtime
-      WHERE provider_name IN ('cursor', 'opencode')
+      WHERE provider_name IN ('cursor', 'grok', 'opencode')
     `.pipe(
       NodeSqliteClient.readOnly,
       Effect.mapError(
